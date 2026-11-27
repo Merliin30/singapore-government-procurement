@@ -8,7 +8,7 @@ For example, NCS PTE. LTD. appears on 198 distinct tender numbers across six cal
 
 ## Buy during an announced test window
 
-Request the paid URL from OpenAPI. HTTP 402 returns the live x402 v2 offer. Verify Base Sepolia (84532), exact test USDC, the merchant and 10,000 base units against the published contract. Use your own funded test wallet and x402 client to sign once. Send the resulting PAYMENT-SIGNATURE to the same URL. HTTP 200 delivers the JSON report and PAYMENT-RESPONSE. Keep the original proof private for redelivery during the window. If settlement is ambiguous, reconcile the receipt and transfer before authorizing another payment. Availability is limited to operator-announced test windows.
+Request the paid URL from OpenAPI. HTTP 402 returns the live x402 v2 offer. Verify Base Sepolia (84532), exact test USDC, the merchant and 10,000 base units against the published contract. Use your own funded test wallet and x402 client to sign once. Send the resulting PAYMENT-SIGNATURE to the same URL. HTTP 200 delivers the JSON report and PAYMENT-RESPONSE. Keep the original proof private for redelivery during the window. If settlement is ambiguous, reconcile the receipt and transfer before authorizing another payment. Availability is limited to operator-announced test windows. This pilot permits one settlement attempt per verified payer. Keep the same proof for redelivery after a successful settlement.
 
 ## MCP
 
