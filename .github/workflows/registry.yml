@@ -1,0 +1,23 @@
+name: Publish MCP catalog entry
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  registry:
+    if: github.ref == 'refs/heads/main' && github.actor == 'Merliin30'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify pinned registry publisher
+        run: |
+          curl -fsSL 'https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz' -o "$RUNNER_TEMP/publisher.tar.gz"
+          echo "a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc  $RUNNER_TEMP/publisher.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Publish verified release with GitHub identity
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish

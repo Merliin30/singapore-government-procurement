@@ -1,0 +1,167 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Singapore Government Procurement: Top 10 Recurring Suppliers",
+    "version": "1.0",
+    "description": "Which suppliers repeatedly win Singapore government contracts? Ten recurring GeBIZ suppliers, April 2021 to March 2026. Ranked by active calendar years, then distinct tender numbers; minimum three years."
+  },
+  "servers": [
+    {
+      "url": "https://sg-pilot.thynkstone.com"
+    }
+  ],
+  "paths": {
+    "/v1/paid/singapore-suppliers": {
+      "get": {
+        "operationId": "getSingaporeRecurringSuppliers",
+        "summary": "Singapore Government Procurement: Top 10 Recurring Suppliers",
+        "description": "Which suppliers repeatedly win Singapore government contracts? Ten recurring GeBIZ suppliers, April 2021 to March 2026. Ranked by active calendar years, then distinct tender numbers; minimum three years.",
+        "x-payment-terms": {
+          "scheme": "exact",
+          "network": "eip155:84532",
+          "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "amount": "10000",
+          "payTo": "0xf3850214aD8E5FfF70CA7989275732385ff88c43",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USDC",
+            "version": "2"
+          }
+        },
+        "x-preview-row": {
+          "supplier": "NCS PTE. LTD.",
+          "market": "Singapore",
+          "contracts": 198,
+          "active_years": 6,
+          "first_award": "2021-04-29",
+          "last_award": "2026-03-24",
+          "source_url": "https://data.gov.sg/datasets/d_acde1106003906a75c3fa052592f2fcb/view",
+          "snapshot_sha256": "cff64371cb6d84348fb05f23068e9287a8bba6d7e7cb049c10226dc7f6afa30e"
+        },
+        "x-source": {
+          "publisher": "Ministry of Finance, Singapore",
+          "dataset": "Government Procurement via GeBIZ",
+          "url": "https://data.gov.sg/datasets/d_acde1106003906a75c3fa052592f2fcb/view",
+          "checked_at": "2026-11-25T20:01:39.033131+00:00",
+          "licence": "Singapore Open Data Licence 1.0",
+          "licence_url": "https://data.gov.sg/open-data-licence",
+          "method": "Top ten by active calendar years, then distinct tender numbers; minimum three years."
+        },
+        "responses": {
+          "200": {
+            "description": "Paid JSON report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "string"
+                    },
+                    "network": {
+                      "const": "eip155:84532"
+                    },
+                    "suppliers": {
+                      "type": "array",
+                      "minItems": 10,
+                      "maxItems": 10,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "supplier": {
+                            "type": "string"
+                          },
+                          "market": {
+                            "type": "string"
+                          },
+                          "contracts": {
+                            "type": "integer"
+                          },
+                          "active_years": {
+                            "type": "integer"
+                          },
+                          "first_award": {
+                            "type": "string"
+                          },
+                          "last_award": {
+                            "type": "string"
+                          },
+                          "source_url": {
+                            "type": "string"
+                          },
+                          "snapshot_sha256": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "supplier",
+                          "market",
+                          "contracts",
+                          "active_years",
+                          "first_award",
+                          "last_award",
+                          "source_url",
+                          "snapshot_sha256"
+                        ]
+                      }
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "publisher": {
+                          "type": "string"
+                        },
+                        "dataset": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        },
+                        "checked_at": {
+                          "type": "string"
+                        },
+                        "licence": {
+                          "type": "string"
+                        },
+                        "licence_url": {
+                          "type": "string"
+                        },
+                        "method": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "publisher",
+                        "dataset",
+                        "url",
+                        "checked_at",
+                        "licence",
+                        "licence_url",
+                        "method"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "product",
+                    "network",
+                    "suppliers",
+                    "source"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Unsigned offer; read the PAYMENT-REQUIRED header"
+          },
+          "404": {
+            "description": "Test window closed or unknown route"
+          },
+          "503": {
+            "description": "Unavailable; check any previous receipt before retrying"
+          }
+        }
+      }
+    }
+  }
+}

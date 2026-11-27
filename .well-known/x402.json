@@ -1,0 +1,7 @@
+{
+  "x402Version": 2,
+  "name": "Singapore Government Procurement: Top 10 Recurring Suppliers",
+  "resources": [
+    "https://sg-pilot.thynkstone.com/v1/paid/singapore-suppliers"
+  ]
+}

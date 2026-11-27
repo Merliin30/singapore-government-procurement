@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Merliin30/singapore-procurement",
+  "title": "Singapore Procurement",
+  "description": "Find recurring suppliers in Singapore government contracts. Get a GeBIZ report via testnet x402.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/Merliin30/singapore-government-procurement",
+    "source": "github"
+  },
+  "websiteUrl": "https://merliin30.github.io/singapore-government-procurement/",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Merliin30/singapore-government-procurement/releases/download/v0.1.0/singapore-procurement.mcpb",
+      "fileSha256": "a84cc295287a59bf8752114b9a54721f277377e690387e5bee96c99edb97efd1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

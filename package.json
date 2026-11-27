@@ -1,0 +1,14 @@
+{
+  "name": "singapore-procurement-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Historical Singapore government procurement and recurring GeBIZ suppliers, via x402 on Base Sepolia",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2"
+  }
+}
